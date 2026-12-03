@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: N-Zik Mobile issues
+    url: https://github.com/N-Zik-Group/N-Zik/issues/new/choose
+    about: Report app issues and request Android features there.
+  - name: N-Zik Discussions
+    url: https://github.com/N-Zik-Group/N-Zik/discussions
+    about: Ask questions or discuss general ideas.
+  - name: Private vulnerability reporting
+    url: https://github.com/N-Zik-Group/N-Zik-Workspace/security
+    about: Use the repository security page for sensitive reports.

@@ -1,0 +1,62 @@
+{
+  "name": "💡 Feature request",
+  "description": "Suggest an improvement to the shared N-Zik workspace",
+  "title": "[Feature]: ",
+  "labels": [
+    "enhancement"
+  ],
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "### Read before submitting\n\nDescribe the workflow or tooling problem and who it affects."
+      }
+    },
+    {
+      "type": "checkboxes",
+      "id": "prerequisites",
+      "attributes": {
+        "label": "Before submitting",
+        "options": [
+          {
+            "label": "I searched existing issues and confirmed this belongs to N-Zik Workspace.",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "problem",
+      "attributes": {
+        "label": "Problem statement",
+        "description": "What limitation should this change address?"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "solution",
+      "attributes": {
+        "label": "Suggested solution",
+        "description": "What would you like to happen?"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "alternatives",
+      "attributes": {
+        "label": "Alternatives and related links",
+        "description": "Include alternatives, example integrations or upstream documentation."
+      },
+      "validations": {
+        "required": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+name: Refresh contributor report
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 5 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  contributors:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List workspace contributors
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo '## N-Zik Workspace contributors'
+            gh api "repos/$GITHUB_REPOSITORY/contributors?per_page=100" --paginate --jq               '.[] | select(.type == "User") | "- [\(.login)](\(.html_url)) — \(.contributions) contributions"'
+          } >> "$GITHUB_STEP_SUMMARY"

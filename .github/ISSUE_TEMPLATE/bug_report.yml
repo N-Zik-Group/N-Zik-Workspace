@@ -1,0 +1,84 @@
+{
+  "name": "🐛 Bug report",
+  "description": "Report a problem with workspace setup, BMad or its integrations",
+  "title": "[Bug]: ",
+  "labels": [
+    "bug"
+  ],
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "### Read before submitting\n\nInclude the setup step that failed. Redact access tokens, private paths and personal data from logs."
+      }
+    },
+    {
+      "type": "checkboxes",
+      "id": "prerequisites",
+      "attributes": {
+        "label": "Before submitting",
+        "options": [
+          {
+            "label": "I searched existing issues and confirmed this belongs to N-Zik Workspace.",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "input",
+      "id": "environment",
+      "attributes": {
+        "label": "Environment",
+        "description": "OS, coding tool and version, and BMad version if known."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "attributes": {
+        "label": "Bug description",
+        "description": "What happened?"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "reproduction",
+      "attributes": {
+        "label": "How to reproduce",
+        "description": "List the steps from a clean checkout if possible."
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "expected",
+      "attributes": {
+        "label": "Expected behavior",
+        "description": "What should have happened?"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "evidence",
+      "attributes": {
+        "label": "Logs or before/after evidence",
+        "description": "Include redacted errors and screenshots if useful."
+      },
+      "validations": {
+        "required": false
+      }
+    }
+  ]
+}
