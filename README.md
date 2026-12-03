@@ -27,7 +27,7 @@
 </div>
 
 > [!WARNING]
-> <details>
+> <details open>
 >   <summary>Review and test AI-assisted changes before merging.</summary>
 >   <p>Follow the affected repository's rules. Check permissions before enabling external tools or running BMad Loop unattended.</p>
 > </details>
@@ -109,7 +109,7 @@ Browse upstream files online or clone reference projects into the Git-ignored `d
 | [vivi-music](https://github.com/vivizzz007/vivi-music) · [README](https://github.com/vivizzz007/vivi-music/blob/main/README.md) · [Files](https://github.com/vivizzz007/vivi-music/tree/main) | [![GitHub stars](https://img.shields.io/github/stars/vivizzz007/vivi-music)](https://github.com/vivizzz007/vivi-music/stargazers) | [![GitHub downloads](https://img.shields.io/github/downloads/vivizzz007/vivi-music/total)](https://github.com/vivizzz007/vivi-music/releases) |
 | [PixelMusic](https://github.com/ianshulyadav/PixelMusic) · [README](https://github.com/ianshulyadav/PixelMusic/blob/main/README.md) · [Files](https://github.com/ianshulyadav/PixelMusic/tree/main) | [![GitHub stars](https://img.shields.io/github/stars/ianshulyadav/PixelMusic)](https://github.com/ianshulyadav/PixelMusic/stargazers) | [![GitHub downloads](https://img.shields.io/github/downloads/ianshulyadav/PixelMusic/total)](https://github.com/ianshulyadav/PixelMusic/releases) |
 
-<details>
+<details open>
 <summary>Clone reference projects</summary>
 
 ```sh
