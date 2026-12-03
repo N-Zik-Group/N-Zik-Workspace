@@ -1,0 +1,43 @@
+[core]
+project_name = "N-Zik-Workspace"
+
+[core.knowledge_sources.mobile]
+kind = "path"
+target = "{project-root}/N-Zik/AGENTS.md"
+scope = ["mobile", "bridge", "themes"]
+guidance = "Read the complete owning AGENTS.md and required rules before inspecting or changing Android sources; use its Gradle/Kotlin test harness."
+
+[core.knowledge_sources.desktop]
+kind = "path"
+target = "{project-root}/N-Zik-Desktop-Compagnon/AGENTS.md"
+scope = ["desktop", "bridge"]
+guidance = "Read the complete owning AGENTS.md and rules. Desktop is a JVM Compose companion, not a browser application."
+
+[core.knowledge_sources.theme-store]
+kind = "path"
+target = "{project-root}/N-Zik-Theme-Store/AGENTS.md"
+scope = ["themes", "catalog"]
+guidance = "Coordinate portable schemas, Android exporters/readers and compatibility checks. Publication follows the catalog workflow."
+
+[core.knowledge_sources.website]
+kind = "path"
+target = "{project-root}/N-Zik-Website/AGENTS.md"
+scope = ["website", "localization"]
+guidance = "Static HTML/CSS/JavaScript with Python and Node tests; use an HTTP server for localization fetches."
+
+[core.knowledge_sources.appearance-format]
+kind = "path"
+target = "{project-root}/N-Zik-Theme-Store/demo/examples/theme-format.md"
+scope = ["themes", "ux"]
+guidance = "Portable appearance format reference; cross-check live versioned schemas and Android typed readers. This is not a shared visual design system."
+
+[core.knowledge_sources.reference-projects]
+kind = "path"
+target = "{project-root}/docs"
+scope = ["research"]
+guidance = "Read-only reference checkouts, not authoritative N-Zik product requirements. Inspect only relevant sources and follow nested AGENTS.md."
+[modules.tea]
+# Reuse the repositories' existing Gradle, Python and Node harnesses.
+# No repository currently requires these optional JavaScript utilities.
+tea_use_playwright_utils = "false"
+tea_use_pactjs_utils = "false"

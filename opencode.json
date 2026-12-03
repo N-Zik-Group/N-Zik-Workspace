@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AGENTS.md"],
+  "mcp": {
+    "servers": {
+      "chrome-devtools": {
+        "type": "local",
+        "command": ["cmd.exe", "/d", "/c", "npx.cmd", "-y", "chrome-devtools-mcp@1.15.0", "--headless", "--isolated", "--no-usage-statistics", "--no-performance-crux"]
+      }
+    }
+  }
+}
