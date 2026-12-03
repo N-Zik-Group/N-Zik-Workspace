@@ -38,14 +38,24 @@
 
 ## Set up a checkout
 
+You need Git, Node.js 22+ with npm, [uv](https://docs.astral.sh/uv/getting-started/installation/) and a coding tool that supports skills.
+
 ```sh
 git clone --recurse-submodules https://github.com/N-Zik-Group/N-Zik-Workspace.git
 cd N-Zik-Workspace
 ```
 
-Open the workspace root in your coding tool. Restore missing skills with `npx --yes skills install --frozen-lockfile`, then run `bmad setup` to configure the runtime for your tool.
+From the workspace root, restore the shared skills listed in `skills-lock.json`:
+
+```sh
+npx --yes skills install --frozen-lockfile
+```
+
+Open `N-Zik-Workspace` in your coding tool and type `bmad setup` in its chat to generate the local BMad runtime. If the tool cannot find the skill, rerun the restore command with its Skills CLI agent ID, for example `--agent codex` for Codex, then reopen the session.
 
 ## 📦 Project repositories
+
+From the workspace root, clone only the projects you plan to work on. Each has its own Git history.
 
 ```sh
 git clone --recurse-submodules https://github.com/N-Zik-Group/N-Zik.git
@@ -94,7 +104,7 @@ Set your own models and capabilities in `_bmad/custom/config.user.toml`, and per
 
 # 📖 Reference projects
 
-Browse upstream files online or clone reference projects into the Git-ignored `docs/` directory.
+Browse upstream files online or clone reference projects into the Git-ignored `docs/` directory. RiMusic is archived and excluded from automatic reference updates.
 
 | Project | Stars | Downloads |
 | --- | --- | --- |
