@@ -1,6 +1,6 @@
 # N-Zik workspace
 
-**Version:** 1.3.0 | **Last updated:** 2026-12-03
+**Version:** 1.4.0 | **Last updated:** 2026-12-03
 
 This workspace coordinates four independent code repositories. Before a task, identify the affected repositories and read their complete `AGENTS.md`, their required `rules/*.md`, and any more specific instructions. Keep each repository's technical rules, workflow checkpoints and approval requirements. Do not apply Android-only rules to the website, desktop app or catalog.
 
@@ -46,5 +46,10 @@ Mobile follows the same rule. In this workspace it uses the shared BMad setup. I
 - Bridge changes require checking both phone and desktop readers/writers and the shared contract when present. If a referenced specification is missing, report that gap rather than inventing the contract or claiming verification.
 - Portable appearance changes require checking the Theme Store schema, Android's typed exporter/importer, preview reader and compatibility tests together. Preserve older compatible formats.
 - Keep website localization, Android localization and release metadata in their respective sources and workflows. A change in one repository does not authorize publishing another.
-- `docs/` contains reference projects for consultation. Treat these checkouts as read-only unless explicitly asked to change them; read their own instructions before deeper inspection. Existing product code and approved contracts remain authoritative for N-Zik behavior.
 - Match the user's language in conversation; use English for repository documentation and commits. Preserve uncommitted work. Commit, push, release and publication approval follow the owning repository's rules.
+
+## Reference checkouts
+
+- Refresh a reference checkout under `docs/` before relying on it, unless the user opts out or it is listed below. Read its applicable instructions, check for local changes and update from its configured upstream with a fast-forward only. If the checkout has local changes, a detached HEAD, or a diverged branch, preserve it and report that the refresh was skipped.
+- Keep reference checkouts read-only apart from upstream refreshes. Existing product code and approved contracts remain authoritative for N-Zik behavior.
+- Do not refresh `docs/RiMusic` automatically. Its upstream repository is archived. Keep the existing snapshot unless the user explicitly requests a refresh.
