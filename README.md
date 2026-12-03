@@ -29,7 +29,9 @@ Read each repository's instructions before working there. For a Mobile task span
 
 ## Local files and optional tools
 
-- Keep personal settings in `_bmad/custom/*.user.toml`.
+- Everyone starts with the workspace `AGENTS.md` and the shared BMad configuration. Repository instructions apply to files owned by that repository.
+- Each contributor can set their models and tools in `_bmad/custom/config.user.toml` and their own workflow guidance in `_bmad/custom/rules.user.toml`. Git ignores these personal files.
+- If a coding tool stops discovering skills at the nested repository's Git root, open the workspace root or install the needed skills in that tool's user-level skill directory.
 - BMad writes plans and tickets to `_bmad-output/`. To share planning history, give that directory its own Git repository as described in BMad's polyrepo guidance.
 - BMad Loop is optional. Run `bmad-loop-setup` in the workspace to install the local orchestrator and register hooks for your chosen CLI. Complete its preflight for an active initiative and an appropriate code checkout before running a loop.
 - Add external tools only when they are useful to the project. Document supported platforms, prerequisites and any machine-specific setup alongside each integration.
