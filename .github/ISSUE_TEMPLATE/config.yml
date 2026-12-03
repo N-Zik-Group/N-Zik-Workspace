@@ -1,11 +1,14 @@
 blank_issues_enabled: false
 contact_links:
   - name: 📝 Before you create an issue
-    url: https://github.com/N-Zik-Group/N-Zik-Workspace#before-you-create-an-issue
+    url: https://github.com/N-Zik-Group/N-Zik-Workspace/issues/1
     about: Search for duplicates and find the right repository and form.
   - name: N-Zik Mobile issues
     url: https://github.com/N-Zik-Group/N-Zik/issues/new/choose
     about: Report app issues and request Android features there.
+  - name: 💬 Join the Community (Discord)
+    url: https://discord.gg/bneHC7QRje
+    about: Ask questions, chat with developers, or share your setups.
   - name: ❓ GitHub Discussions
     url: https://github.com/N-Zik-Group/N-Zik/discussions
     about: Ask questions or discuss general ideas.

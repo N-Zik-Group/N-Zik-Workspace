@@ -9,7 +9,7 @@
     {
       "type": "markdown",
       "attributes": {
-        "value": "### 📝 Before you create an issue\n\nInclude the setup step that failed. Redact access tokens, private paths and personal data from logs.\n\n[Read the complete checklist](https://github.com/N-Zik-Group/N-Zik-Workspace#before-you-create-an-issue)."
+        "value": "### ❗ Before you create an issue ❗\n\nInclude the setup step that failed.\n\n> [!WARNING]\n> Remove credentials, private paths and personal data from logs or screenshots. Use the private channel in the security policy for security reports.\n\n[Read the complete checklist](https://github.com/N-Zik-Group/N-Zik-Workspace#before-you-create-an-issue)."
       }
     },
     {

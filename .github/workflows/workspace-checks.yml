@@ -20,6 +20,7 @@ jobs:
           git log -1 --check
           python3 -m json.tool opencode.json > /dev/null
           python3 -m json.tool skills-lock.json > /dev/null
+          python3 -m json.tool .devin/wiki.json > /dev/null
           python3 -c 'import pathlib, tomllib; [tomllib.loads(p.read_text(encoding="utf-8")) for p in (pathlib.Path("_bmad/config.toml"), pathlib.Path("_bmad/custom/config.toml"))]'
           for path in docs/example _bmad-output/example _bmad/custom/config.user.toml; do
             git check-ignore -q "$path" || exit 1

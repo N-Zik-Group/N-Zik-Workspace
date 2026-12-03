@@ -1,0 +1,60 @@
+{
+  "repo_notes": [
+    "N-Zik Workspace is the shared BMad and AI agent coordination repository for N-Zik Group. Use N-Zik Mobile as the source for Android integration conventions.",
+    "Read README.md, AGENTS.md, CONTRIBUTING.md and shared _bmad configuration before documenting workflows.",
+    "Explain the difference between a workspace setup and an independently opened code repository. Code repositories and optional reference clones are separate checkouts.",
+    "Keep personal TOML overrides, generated BMad outputs, secrets and local hooks out of the documentation."
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "page_notes": [
+        {
+          "content": "Describe the workspace and map the four code repositories to their responsibilities."
+        }
+      ]
+    },
+    {
+      "title": "Installation",
+      "page_notes": [
+        {
+          "content": "Explain cloning the workspace, restoring locked skills, running bmad setup once, and fetching optional reference projects with submodules."
+        }
+      ]
+    },
+    {
+      "title": "BMad and Coding Environments",
+      "page_notes": [
+        {
+          "content": "Describe shared and personal configuration, the documented entry points, and the optional BMad Loop preflight."
+        }
+      ]
+    },
+    {
+      "title": "Repository Boundaries",
+      "parent": "BMad and Coding Environments",
+      "page_notes": [
+        {
+          "content": "Explain Mobile-led work across repositories and standalone module usage."
+        }
+      ]
+    },
+    {
+      "title": "Contributing",
+      "page_notes": [
+        {
+          "content": "Describe the before-you-create checklist, issue forms, pull requests and verification evidence."
+        }
+      ]
+    },
+    {
+      "title": "Automation Workflows",
+      "parent": "Contributing",
+      "page_notes": [
+        {
+          "content": "Describe issue labels, workspace checks and README contributor grid refresh. Refer to the roadmap link without implying that enrollment is automated."
+        }
+      ]
+    }
+  ]
+}
