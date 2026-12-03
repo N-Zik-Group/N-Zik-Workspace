@@ -1,6 +1,6 @@
 # N-Zik workspace
 
-**Version:** 1.4.0 | **Last updated:** 2026-12-03
+**Version:** 1.5.0 | **Last updated:** 2026-12-03
 
 This workspace coordinates four independent code repositories. Before a task, identify the affected repositories and read their complete `AGENTS.md`, their required `rules/*.md`, and any more specific instructions. Keep each repository's technical rules, workflow checkpoints and approval requirements. Do not apply Android-only rules to the website, desktop app or catalog.
 
@@ -37,6 +37,10 @@ For a task spanning repositories, use one BMad workflow owned by the repository 
 A repository opened independently owns its own task and follows its local BMad workflow when BMad is available there. Use the same development sequence as Mobile and the local build and approval rules. A standalone module clone uses its own wrapper and contribution rules.
 
 Mobile follows the same rule. In this workspace it uses the shared BMad setup. In a separate clone it uses its own `AGENTS.md`, `rules/`, `opencode.json` and Gradle wrapper. Initialize the Git submodules declared by Mobile before building it, and use a BMad installation accessible to that clone if running a BMad workflow there.
+
+## Source file size
+
+Review handwritten source files at 500 physical lines. Split cohesive responsibilities when it improves readability, and keep tightly coupled state together. The threshold is a review prompt. Repository-specific rules still apply.
 
 ## Cross-repository boundaries
 
