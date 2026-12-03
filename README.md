@@ -115,4 +115,7 @@ Issue forms set `bug`, `enhancement`, or `documentation`. The **Add labels** wor
 ## 👥 Contributors
 
 <!-- project-contributors:start -->
+<p align="center">
+<a href="https://github.com/NEVARLeVrai"><img src="https://avatars.githubusercontent.com/u/63956787?v=4" width="54" height="54" alt="NEVARLeVrai" title="NEVARLeVrai" /></a>
+</p>
 <!-- project-contributors:end -->
