@@ -304,10 +304,10 @@
     },
     "bmod-tea": {
       "source": "bmad-code-org/bmad-method-test-architecture-enterprise",
-      "commit": "7303325fa44a8fc729e5e38319fef439535d5127",
+      "commit": "9f90beab7299cca511a1caf777d158a3ce19232f",
       "sourceType": "github",
       "skillPath": "skills/bmod-tea/SKILL.md",
-      "computedHash": "c3de5d7f59f302c2c212bb58b4ae13ec626d52e3b9675ef54bdd4d41cc2fe030"
+      "computedHash": "447892ff66377b95f30669035366c356608a9ce156bd2caed78ee1a471b7839c"
     },
     "bmod-toolsmith": {
       "source": "bmad-code-org/BMAD-METHOD",

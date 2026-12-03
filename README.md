@@ -36,24 +36,34 @@
 
 # 📲 Installation
 
-## Set up a checkout
+<a name="set-up-a-checkout"></a>
+
+## 1. Clone the workspace
 
 You need Git, Node.js 22+ with npm, [uv](https://docs.astral.sh/uv/getting-started/installation/) and a coding tool that supports skills.
 
 ```sh
-git clone --recurse-submodules https://github.com/N-Zik-Group/N-Zik-Workspace.git
+git clone https://github.com/N-Zik-Group/N-Zik-Workspace.git
 cd N-Zik-Workspace
 ```
 
-From the workspace root, restore the shared skills listed in `skills-lock.json`:
+## 2. Install BMad
+
+Run this in your terminal from the workspace root. It downloads the skills and module versions recorded in [`skills-lock.json`](skills-lock.json).
 
 ```sh
 npx --yes skills install --frozen-lockfile
 ```
 
-Open `N-Zik-Workspace` in your coding tool and type `bmad setup` in its chat to generate the local BMad runtime. If the tool cannot find the skill, rerun the restore command with its Skills CLI agent ID, for example `--agent codex` for Codex, then reopen the session.
+To explicitly target Codex, OpenCode and Antigravity, use:
 
-## 📦 Project repositories
+```sh
+npx --yes skills install --frozen-lockfile --agent codex opencode antigravity
+```
+
+Open `N-Zik-Workspace` in one of those tools and type `bmad setup` **in its chat**. Answer any setup questions and wait for the summary. This step generates the local runtime from the restored skills and the shared `_bmad/` configuration. Use `bmad status` in chat to check the installation later.
+
+## 3. Clone the project repositories
 
 From the workspace root, clone only the projects you plan to work on. Each has its own Git history.
 
@@ -67,6 +77,22 @@ git clone --recurse-submodules https://github.com/N-Zik-Group/N-Zik-Website.git
 Read each repository's instructions before working there. For a Mobile task spanning multiple repositories, use one BMad workflow and run the relevant checks from each affected repository.
 
 If a checkout was cloned without submodules, run `git submodule update --init --recursive` from that checkout.
+
+When you open `N-Zik-Workspace`, these repositories use its shared BMad setup. For an independent clone outside the workspace, make BMad available in that clone before starting a BMad workflow.
+
+## 🔄 Update BMad
+
+Run `git pull --ff-only` from the workspace root to retrieve shared changes. If `skills-lock.json` changed, rerun the restore command in step 2 to install the newly recorded versions. `--frozen-lockfile` always uses the versions recorded in that file.
+
+To check for newer upstream BMad releases, ask for `bmad setup` again in chat. You can also run `npx bmad-method update` from the workspace root, then run `bmad setup` in chat to refresh the runtime. Review and commit any `skills-lock.json` changes you want other contributors to receive. See the [BMad update guide](https://docs.bmad-method.org/start/install-bmad/#update-an-installation).
+
+## 🔁 BMad Loop (optional)
+
+1. Finish step 2. In your Codex chat, ask for `bmad-loop-setup` and select **Codex** when asked which hooks to register. This installs the Loop executable with `uv` and creates `.bmad-loop/policy.toml` locally.
+2. In that policy, set `name = "codex"` under `[adapter]` and `source = "tickets"` under `[stories]` for BMad v7. Open the Codex CLI in the workspace and approve the workspace and Loop hooks when prompted.
+3. Before an automated run, select an active BMad initiative with tickets, start from a clean Git checkout and run `bmad-loop validate` from the workspace root.
+
+To update the executable and its bundled skills later, ask for `bmad-loop-setup upgrade` in chat. See the [BMad Loop setup guide](https://github.com/bmad-code-org/bmad-loop/blob/main/docs/setup-guide.md).
 
 ---
 
