@@ -9,20 +9,31 @@
     {
       "type": "markdown",
       "attributes": {
-        "value": "### Read before submitting\n\nCheck the README and contribution guide before reporting a documentation issue."
+        "value": "### 📝 Before you create an issue\n\nCheck the README and contribution guide before reporting a documentation issue.\n\n[Read the complete checklist](https://github.com/N-Zik-Group/N-Zik-Workspace#before-you-create-an-issue)."
       }
     },
     {
       "type": "checkboxes",
       "id": "prerequisites",
       "attributes": {
-        "label": "Before submitting",
+        "label": "📝 Before submitting",
         "options": [
           {
             "label": "I searched existing issues and confirmed this belongs to N-Zik Workspace.",
             "required": true
           }
         ]
+      }
+    },
+    {
+      "type": "dropdown",
+      "id": "area",
+      "attributes": {
+        "label": "Area",
+        "options": ["Workspace", "BMad", "GitHub Actions"]
+      },
+      "validations": {
+        "required": true
       }
     },
     {

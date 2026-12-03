@@ -1,0 +1,41 @@
+name: Add labels
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  label-area:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Triage the issue and sync its area label
+        uses: actions/github-script@373c709c69115d41ff229c7e5df9f8788daa9553 # v9
+        with:
+          script: |
+            const areas = new Map([
+              ['BMad', 'bmad'],
+              ['Workspace', 'workspace'],
+              ['GitHub Actions', 'github_actions'],
+            ]);
+            const issue = context.payload.issue;
+            const params = { ...context.repo, issue_number: issue.number };
+            const current = new Set(issue.labels.map(item => item.name));
+            const match = (issue.body ?? '').match(/^###[ \t]+Area[ \t]*\r?\n(?:[ \t]*\r?\n)*([^\r\n]+)/m);
+            const label = areas.get(match?.[1].trim());
+            const additions = [];
+            if (context.payload.action === 'opened' && !current.has('needs triage')) additions.push('needs triage');
+            if (label && !current.has(label)) additions.push(label);
+            if (additions.length) await github.rest.issues.addLabels({ ...params, labels: additions });
+            if (!label) return;
+            for (const previous of areas.values()) {
+              if (previous !== label && current.has(previous)) {
+                try {
+                  await github.rest.issues.removeLabel({ ...params, name: previous });
+                } catch (error) {
+                  if (error.status !== 404) throw error;
+                }
+              }
+            }

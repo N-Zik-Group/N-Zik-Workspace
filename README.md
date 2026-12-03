@@ -52,21 +52,39 @@ These are read-only references. Read the upstream files online or clone only the
 - [DESKTOP-CUBIC-MUSIC README](https://github.com/cybruGhost/DESKTOP-CUBIC-MUSIC/blob/main/README.md) · [Browse files](https://github.com/cybruGhost/DESKTOP-CUBIC-MUSIC/tree/main)
 - [Kreate README](https://github.com/knighthat/Kreate/blob/kreate3/README.md) · [Browse files](https://github.com/knighthat/Kreate/tree/kreate3)
 - [Metrolist README](https://github.com/MetrolistGroup/Metrolist/blob/main/README.md) · [Browse files](https://github.com/MetrolistGroup/Metrolist/tree/main)
+- [PixelPlayer README](https://github.com/PixelPlayerHQ/PixelPlayer/blob/master/README.md) · [Browse files](https://github.com/PixelPlayerHQ/PixelPlayer/tree/master)
+- [RiMusic README](https://github.com/fast4x/RiMusic/blob/master/README.md) · [Browse files](https://github.com/fast4x/RiMusic/tree/master) · Archived
+- [RiPlay README](https://github.com/fast4x/RiPlay/blob/main/README.md) · [Browse files](https://github.com/fast4x/RiPlay/tree/main)
+- [Square README](https://github.com/Lelonio/Square/blob/master/README.md) · [Browse files](https://github.com/Lelonio/Square/tree/master)
+- [vivi-music README](https://github.com/vivizzz007/vivi-music/blob/main/README.md) · [Browse files](https://github.com/vivizzz007/vivi-music/tree/main)
+- [PixelMusic README](https://github.com/ianshulyadav/PixelMusic/blob/main/README.md) · [Browse files](https://github.com/ianshulyadav/PixelMusic/tree/main)
 
 ```sh
 git clone --recurse-submodules https://github.com/cybruGhost/Cubic-Music.git docs/Cubic-Music
 git clone --recurse-submodules https://github.com/cybruGhost/DESKTOP-CUBIC-MUSIC.git docs/DESKTOP-CUBIC-MUSIC
 git clone --recurse-submodules https://github.com/knighthat/Kreate.git docs/Kreate
 git clone --recurse-submodules https://github.com/MetrolistGroup/Metrolist.git docs/Metrolist
+git clone --recurse-submodules https://github.com/PixelPlayerHQ/PixelPlayer.git docs/PixelPlayer
+git clone --recurse-submodules https://github.com/fast4x/RiMusic.git docs/RiMusic
+git clone --recurse-submodules https://github.com/fast4x/RiPlay.git docs/RiPlay
+git clone --recurse-submodules https://github.com/Lelonio/Square.git docs/Square
+git clone --recurse-submodules https://github.com/vivizzz007/vivi-music.git docs/vivi-music
+git clone --recurse-submodules https://github.com/ianshulyadav/PixelMusic.git docs/PixelMusic
 ```
 
-## Contributing
+## 🤝 Contributing
 
 - Start with the [contribution guide](CONTRIBUTING.md) and [agent rules](AGENTS.md).
 - Report a workspace problem or propose an improvement through the [issue forms](https://github.com/N-Zik-Group/N-Zik-Workspace/issues/new/choose).
 - Link related issues in pull requests. The [PR template](.github/PULL_REQUEST_TEMPLATE.md) includes verification and before/after evidence.
 - Follow the [N-Zik roadmap](https://github.com/orgs/N-Zik-Group/projects/1) and see [workspace contributors](https://github.com/N-Zik-Group/N-Zik-Workspace/graphs/contributors).
 - Read the [code of conduct](CODE_OF_CONDUCT.md), [support guide](SUPPORT.md), and [security policy](SECURITY.md).
+
+### Before you create an issue
+
+1. [Search existing issues](https://github.com/N-Zik-Group/N-Zik-Workspace/issues?q=is%3Aissue) to avoid duplicates.
+2. Check that the issue is about the shared workspace. Report app behavior in [N-Zik Mobile](https://github.com/N-Zik-Group/N-Zik/issues/new/choose) or the relevant code repository.
+3. Use the matching form and pick the affected area. For sensitive reports, follow the [security policy](SECURITY.md).
 
 ## Local files and optional tools
 
@@ -76,3 +94,25 @@ git clone --recurse-submodules https://github.com/MetrolistGroup/Metrolist.git d
 - BMad writes plans and tickets to `_bmad-output/`. To share planning history, give that directory its own Git repository as described in BMad's polyrepo guidance.
 - BMad Loop is optional. Run `bmad-loop-setup` in the workspace to install the local orchestrator and register hooks for your chosen CLI. Complete its preflight for an active initiative and an appropriate code checkout before running a loop.
 - Add external tools only when they are useful to the project. Document supported platforms, prerequisites and any machine-specific setup alongside each integration.
+
+---
+
+## 👀 Status
+
+### 🛠️ Verification
+
+[![Workspace checks](https://github.com/N-Zik-Group/N-Zik-Workspace/actions/workflows/workspace-checks.yml/badge.svg)](https://github.com/N-Zik-Group/N-Zik-Workspace/actions/workflows/workspace-checks.yml)
+
+### 🔄 Automation & Maintenance
+
+[![Refresh contributor grids](https://github.com/N-Zik-Group/N-Zik-Workspace/actions/workflows/readme-contributors.yml/badge.svg)](https://github.com/N-Zik-Group/N-Zik-Workspace/actions/workflows/readme-contributors.yml)
+[![Add labels](https://github.com/N-Zik-Group/N-Zik-Workspace/actions/workflows/add-labels.yaml/badge.svg)](https://github.com/N-Zik-Group/N-Zik-Workspace/actions/workflows/add-labels.yaml)
+
+[Labels](https://github.com/N-Zik-Group/N-Zik-Workspace/labels) · [Issues](https://github.com/N-Zik-Group/N-Zik-Workspace/issues) · [Pull requests](https://github.com/N-Zik-Group/N-Zik-Workspace/pulls) · [N-Zik roadmap](https://github.com/orgs/N-Zik-Group/projects/1)
+
+Issue forms set `bug`, `enhancement`, or `documentation`. The **Add labels** workflow keeps the area label in sync with the form. New issues enter [Needs triage](https://github.com/N-Zik-Group/N-Zik-Workspace/issues?q=is%3Aopen+is%3Aissue+label%3A%22needs+triage%22). Maintainers remove `needs triage` after confirming the scope and next action.
+
+## 👥 Contributors
+
+<!-- project-contributors:start -->
+<!-- project-contributors:end -->

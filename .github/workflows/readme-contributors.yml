@@ -1,4 +1,4 @@
-name: Refresh contributor report
+name: Refresh contributor grids
 
 on:
   workflow_dispatch:
@@ -6,17 +6,25 @@ on:
     - cron: '43 5 * * 1'
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: readme-contributors-main
 
 jobs:
-  contributors:
+  refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: List workspace contributors
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Refresh contributor grid
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          {
-            echo '## N-Zik Workspace contributors'
-            gh api "repos/$GITHUB_REPOSITORY/contributors?per_page=100" --paginate --jq               '.[] | select(.type == "User") | "- [\(.login)](\(.html_url)) — \(.contributions) contributions"'
-          } >> "$GITHUB_STEP_SUMMARY"
+          python3 .github/scripts/readme-contributors.py
+          git add -- README.md
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'docs: refresh workspace contributors'
+          git push origin HEAD:refs/heads/main

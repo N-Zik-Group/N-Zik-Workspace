@@ -1,5 +1,5 @@
 {
-  "name": "🐛 Bug report",
+  "name": "👾 Bug report",
   "description": "Report a problem with workspace setup, BMad or its integrations",
   "title": "[Bug]: ",
   "labels": [
@@ -9,20 +9,31 @@
     {
       "type": "markdown",
       "attributes": {
-        "value": "### Read before submitting\n\nInclude the setup step that failed. Redact access tokens, private paths and personal data from logs."
+        "value": "### 📝 Before you create an issue\n\nInclude the setup step that failed. Redact access tokens, private paths and personal data from logs.\n\n[Read the complete checklist](https://github.com/N-Zik-Group/N-Zik-Workspace#before-you-create-an-issue)."
       }
     },
     {
       "type": "checkboxes",
       "id": "prerequisites",
       "attributes": {
-        "label": "Before submitting",
+        "label": "📝 Before submitting",
         "options": [
           {
             "label": "I searched existing issues and confirmed this belongs to N-Zik Workspace.",
             "required": true
           }
         ]
+      }
+    },
+    {
+      "type": "dropdown",
+      "id": "area",
+      "attributes": {
+        "label": "Area",
+        "options": ["Workspace", "BMad", "GitHub Actions"]
+      },
+      "validations": {
+        "required": true
       }
     },
     {
