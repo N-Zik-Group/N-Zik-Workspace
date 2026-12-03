@@ -11,8 +11,7 @@
     <a href="https://github.com/N-Zik-Group/N-Zik-Website">N-Zik Website</a>.
   </p>
   <p>
-    We use AI to assist development, structured with the
-    <a href="https://github.com/bmad-code-org/BMAD-METHOD">BMad Method</a>.
+    We use AI to assist development with the <a href="https://github.com/bmad-code-org/BMAD-METHOD">BMad Method</a>.
     Contributors review and test changes before publishing them.
   </p>
 </div>
@@ -28,25 +27,25 @@
 </div>
 
 > [!WARNING]
-> Review and test AI-assisted changes using the affected repository's rules before merging. Check permissions before enabling external tools or running an unattended BMad Loop. Keep tokens, personal profiles and local planning output out of commits.
+> <details>
+>   <summary>Review and test AI-assisted changes before merging.</summary>
+>   <p>Follow the affected repository's rules. Check permissions before enabling external tools or running BMad Loop unattended.</p>
+> </details>
+>
+> Keep tokens, personal settings and local planning output out of commits.
 
 # 📲 Installation
 
 ## Set up a checkout
-
-1. Clone this repository and open its root in your coding tool. Install Git, Node.js/npm and uv where required by your tools.
-2. If the matching skills are not available in your tool, restore them from the workspace root with `npx --yes skills install --frozen-lockfile`. Choose the coding tool you use if prompted. Open a new tool session if needed for skill discovery.
-3. Invoke `bmad setup` once from the newly cloned workspace to generate the runtime and verify the shared configuration. Review prompts for your tool-specific settings. A local move or rename keeps the existing runtime.
-4. Clone the code repositories you need directly inside the workspace. Each is managed independently.
-
-To get the workspace itself:
 
 ```sh
 git clone --recurse-submodules https://github.com/N-Zik-Group/N-Zik-Workspace.git
 cd N-Zik-Workspace
 ```
 
-From that directory, clone the projects you want to work on:
+Open the workspace root in your coding tool. Restore missing skills with `npx --yes skills install --frozen-lockfile`, then run `bmad setup` to configure the runtime for your tool.
+
+## 📦 Project repositories
 
 ```sh
 git clone --recurse-submodules https://github.com/N-Zik-Group/N-Zik.git
@@ -65,9 +64,7 @@ If a checkout was cloned without submodules, run `git submodule update --init --
 
 ## 📚 Wiki
 
-[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-8d5cff?style=flat)](https://deepwiki.com/N-Zik-Group/N-Zik)
-
-The badge opens the N-Zik Mobile wiki. The [workspace wiki configuration](.devin/wiki.json) describes this repository for Devin.
+[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-8d5cff?style=flat)](https://deepwiki.com/N-Zik-Group/N-Zik-Workspace)
 
 <br>
 
@@ -83,26 +80,21 @@ Join the N-Zik Discord:
 
 </div>
 
-# 🧰 Features
+# 🎧 Features
 
-- 🤖 **Shared BMad setup** — [workspace configuration](_bmad/config.toml), [team overrides](_bmad/custom/config.toml) and a [skills lockfile](skills-lock.json).
-- 📋 **Agent and contributor rules** — [AGENTS.md](AGENTS.md) routes work to the owning repository and its checks.
-- 🧩 **Coding tool profiles** — [OpenCode configuration](opencode.json) and separate BMad profiles for the tools each contributor uses.
-- 🗂️ **Multi-repository workflow** — N-Zik Mobile leads its own tasks, including changes spanning its modules or sibling repositories.
-- 🔁 **Optional automation** — BMad Loop and external tools can be configured locally.
+- 🤖 **Shared BMad setup**: [workspace configuration](_bmad/config.toml), [team overrides](_bmad/custom/config.toml) and a [skills lockfile](skills-lock.json).
+- 📋 **Agent and contributor rules**: [AGENTS.md](AGENTS.md) routes work to the owning repository and its checks.
+- 🧩 **Coding tool profiles**: [OpenCode configuration](opencode.json) and separate BMad profiles for the tools each contributor uses.
+- 🗂️ **Multi-repository workflow**: N-Zik Mobile leads its own tasks, including changes spanning its modules or sibling repositories.
+- 🔁 **Optional automation**: BMad Loop and external tools can be configured locally.
 
-## Local files and optional tools
+## ⚙️ Local settings
 
-- Everyone starts with the workspace `AGENTS.md` and the shared BMad configuration. Repository instructions apply to files owned by that repository.
-- Each contributor can set their models and tools in `_bmad/custom/config.user.toml` and their own workflow guidance in `_bmad/custom/rules.user.toml`. Git ignores these personal files.
-- If a coding tool stops discovering skills at the nested repository's Git root, open the workspace root or install the needed skills in that tool's user-level skill directory.
-- BMad writes plans and tickets to `_bmad-output/`. To share planning history, give that directory its own Git repository as described in BMad's polyrepo guidance.
-- BMad Loop is optional. Run `bmad-loop-setup` in the workspace to install the local orchestrator and register hooks for your chosen CLI. Complete its preflight for an active initiative and an appropriate code checkout before running a loop.
-- Add external tools only when they are useful to the project. Document supported platforms, prerequisites and any machine-specific setup alongside each integration.
+Set your own models and capabilities in `_bmad/custom/config.user.toml`, and personal rules in `_bmad/custom/rules.user.toml`. Git ignores those files and `_bmad-output/`.
 
 # 📖 Reference projects
 
-These are read-only references. Read the upstream files online or clone only the references you need under the Git-ignored `docs/` directory.
+Browse upstream files online or clone reference projects into the Git-ignored `docs/` directory.
 
 | Project | Stars | Downloads |
 | --- | --- | --- |
@@ -117,6 +109,9 @@ These are read-only references. Read the upstream files online or clone only the
 | [vivi-music](https://github.com/vivizzz007/vivi-music) · [README](https://github.com/vivizzz007/vivi-music/blob/main/README.md) · [Files](https://github.com/vivizzz007/vivi-music/tree/main) | [![GitHub stars](https://img.shields.io/github/stars/vivizzz007/vivi-music)](https://github.com/vivizzz007/vivi-music/stargazers) | [![GitHub downloads](https://img.shields.io/github/downloads/vivizzz007/vivi-music/total)](https://github.com/vivizzz007/vivi-music/releases) |
 | [PixelMusic](https://github.com/ianshulyadav/PixelMusic) · [README](https://github.com/ianshulyadav/PixelMusic/blob/main/README.md) · [Files](https://github.com/ianshulyadav/PixelMusic/tree/main) | [![GitHub stars](https://img.shields.io/github/stars/ianshulyadav/PixelMusic)](https://github.com/ianshulyadav/PixelMusic/stargazers) | [![GitHub downloads](https://img.shields.io/github/downloads/ianshulyadav/PixelMusic/total)](https://github.com/ianshulyadav/PixelMusic/releases) |
 
+<details>
+<summary>Clone reference projects</summary>
+
 ```sh
 git clone --recurse-submodules https://github.com/cybruGhost/Cubic-Music.git docs/Cubic-Music
 git clone --recurse-submodules https://github.com/cybruGhost/DESKTOP-CUBIC-MUSIC.git docs/DESKTOP-CUBIC-MUSIC
@@ -130,47 +125,27 @@ git clone --recurse-submodules https://github.com/vivizzz007/vivi-music.git docs
 git clone --recurse-submodules https://github.com/ianshulyadav/PixelMusic.git docs/PixelMusic
 ```
 
+</details>
+
 ---
 
 # 🤝 Contributing
 
-- Start with the [contribution guide](CONTRIBUTING.md) and [agent rules](AGENTS.md).
-- Report a workspace problem or propose an improvement through the [issue forms](https://github.com/N-Zik-Group/N-Zik-Workspace/issues/new/choose).
-- Link related issues in pull requests. The [PR template](.github/PULL_REQUEST_TEMPLATE.md) includes verification and before/after evidence.
-- Follow the [N-Zik roadmap](https://github.com/orgs/N-Zik-Group/projects/1) and see [workspace contributors](https://github.com/N-Zik-Group/N-Zik-Workspace/graphs/contributors).
-- Read the [code of conduct](CODE_OF_CONDUCT.md), [support guide](SUPPORT.md), and [security policy](SECURITY.md).
-
-### Before you create an issue
-
-See the [pinned contributor notice](https://github.com/N-Zik-Group/N-Zik-Workspace/issues/1).
-
-1. [Search existing issues](https://github.com/N-Zik-Group/N-Zik-Workspace/issues?q=is%3Aissue) to avoid duplicates.
-2. Check that the issue is about the shared workspace. Report app behavior in [N-Zik Mobile](https://github.com/N-Zik-Group/N-Zik/issues/new/choose) or the relevant code repository.
-3. Use the matching form and pick the affected area. For sensitive reports, follow the [security policy](SECURITY.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, verification and pull requests.
 
 # 👀 Status
 
-## 🛠️ Workspace checks
+[![Refresh contributor grids](https://github.com/N-Zik-Group/N-Zik-Workspace/actions/workflows/readme-contributors.yml/badge.svg)](https://github.com/N-Zik-Group/N-Zik-Workspace/actions/workflows/readme-contributors.yml)
+
+## 🛠️ Build & Deployment
 
 [![Workspace checks](https://github.com/N-Zik-Group/N-Zik-Workspace/actions/workflows/workspace-checks.yml/badge.svg)](https://github.com/N-Zik-Group/N-Zik-Workspace/actions/workflows/workspace-checks.yml)
 
 ## 🔄 Automation & Maintenance
 
-[![Refresh contributor grids](https://github.com/N-Zik-Group/N-Zik-Workspace/actions/workflows/readme-contributors.yml/badge.svg)](https://github.com/N-Zik-Group/N-Zik-Workspace/actions/workflows/readme-contributors.yml)
+[![Dependabot Updates](https://github.com/N-Zik-Group/N-Zik-Workspace/actions/workflows/dependabot/dependabot-updates/badge.svg)](https://github.com/N-Zik-Group/N-Zik-Workspace/actions/workflows/dependabot/dependabot-updates)
+
 [![Add labels](https://github.com/N-Zik-Group/N-Zik-Workspace/actions/workflows/add-labels.yaml/badge.svg)](https://github.com/N-Zik-Group/N-Zik-Workspace/actions/workflows/add-labels.yaml)
-
-[Dependabot](.github/dependabot.yml) checks GitHub Actions for version updates every Wednesday.
-
-[Labels](https://github.com/N-Zik-Group/N-Zik-Workspace/labels) · [Shared views](https://github.com/N-Zik-Group/N-Zik-Workspace/issues/views) · [Issues](https://github.com/N-Zik-Group/N-Zik-Workspace/issues) · [Pull requests](https://github.com/N-Zik-Group/N-Zik-Workspace/pulls) · [N-Zik roadmap](https://github.com/orgs/N-Zik-Group/projects/1)
-
-[![Needs triage](https://img.shields.io/badge/Needs%20triage-FBCA04)](https://github.com/N-Zik-Group/N-Zik-Workspace/issues?q=is%3Aissue+is%3Aopen+label%3A%22needs+triage%22)
-[![Open Bugs](https://img.shields.io/badge/Open%20bugs-D73A4A)](https://github.com/N-Zik-Group/N-Zik-Workspace/issues?q=is%3Aissue+is%3Aopen+label%3Abug)
-[![Open Enhancement](https://img.shields.io/badge/Open%20enhancements-A2EEEF)](https://github.com/N-Zik-Group/N-Zik-Workspace/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement)
-[![Documentation](https://img.shields.io/badge/Documentation-0075CA)](https://github.com/N-Zik-Group/N-Zik-Workspace/issues?q=is%3Aissue+is%3Aopen+label%3Adocumentation)
-[![Open Pull Request](https://img.shields.io/badge/Open%20PRs-238636)](https://github.com/N-Zik-Group/N-Zik-Workspace/issues?q=is%3Apr+state%3Aopen)
-[![Closed Pull Request](https://img.shields.io/badge/Closed%20PRs-8957E5)](https://github.com/N-Zik-Group/N-Zik-Workspace/issues?q=is%3Apr+state%3Aclosed)
-
-Issue forms set `bug`, `enhancement`, or `documentation`. The **Add labels** workflow keeps the area label in sync with the form. New issues enter [Needs triage](https://github.com/N-Zik-Group/N-Zik-Workspace/issues?q=is%3Aopen+is%3Aissue+label%3A%22needs+triage%22). Maintainers remove `needs triage` after confirming the scope and next action.
 
 # 👥 Contributors
 
@@ -182,6 +157,4 @@ Issue forms set `bug`, `enhancement`, or `documentation`. The **Add labels** wor
 
 # 🎖️ Credits
 
-Made by the [N-Zik Group](https://github.com/N-Zik-Group) community. Project license: GPLv3. See [LICENSE](LICENSE).
-
-The workspace uses the [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD) and follows the contributor setup of [N-Zik Mobile](https://github.com/N-Zik-Group/N-Zik).
+Made with ❤️ by the [N-Zik Group](https://github.com/N-Zik-Group) community · GPLv3 [LICENSE](LICENSE)
