@@ -11,6 +11,8 @@ This workspace coordinates four independent code repositories. Before a task, id
 | `N-Zik-Theme-Store/` | Public theme catalog, portable schemas, publication automation and demo assets | `N-Zik-Theme-Store/AGENTS.md` |
 | `N-Zik-Website/` | Static multilingual product website | `N-Zik-Website/AGENTS.md` |
 
+The optional `apps.obtainium.page/` checkout is an independent fork used for N-Zik's Obtainium catalog submissions. Follow its `CONTRIBUTING.md` and `APP_CRITERIA.md`. Run `node --test tests/app-data.test.mjs` from that checkout for app configuration changes.
+
 ## Shared BMad setup
 
 - `_bmad/` and `.agents/skills/` are shared at this workspace root. Resolve them from the active checkout; do not assume the current working directory is the workspace or create a separate installation in every repository. Linked worktrees may need the main checkout's Git common directory or a configured `bmad.workspace` link.

@@ -76,6 +76,12 @@ git clone --recurse-submodules https://github.com/N-Zik-Group/N-Zik-Website.git
 
 Read each repository's instructions before working there. For a Mobile task spanning multiple repositories, use one BMad workflow and run the relevant checks from each affected repository.
 
+To work on N-Zik's Obtainium catalog entries, clone the optional fork from the workspace root. It has its own Git history.
+
+```sh
+git clone https://github.com/NEVARLeVrai/apps.obtainium.page.git
+```
+
 If a checkout was cloned without submodules, run `git submodule update --init --recursive` from that checkout.
 
 When you open `N-Zik-Workspace`, these repositories use its shared BMad setup. For an independent clone outside the workspace, make BMad available in that clone before starting a BMad workflow.
