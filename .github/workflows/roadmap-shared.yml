@@ -1,0 +1,39 @@
+name: Shared N-Zik Roadmap
+
+on:
+  workflow_call:
+    inputs:
+      number:
+        type: string
+        default: ''
+      dry_run:
+        type: boolean
+        default: false
+    secrets:
+      ROADMAP_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  roadmap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the trusted Workspace scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: Route the repository event
+        env:
+          ROADMAP_TOKEN: ${{ secrets.ROADMAP_TOKEN }}
+          ROADMAP_REPOSITORY_TOKEN: ${{ github.token }}
+          ROADMAP_ITEM_NUMBER: ${{ inputs.number }}
+          ROADMAP_DRY_RUN: ${{ inputs.dry_run }}
+        run: node .github/scripts/roadmap.mjs event

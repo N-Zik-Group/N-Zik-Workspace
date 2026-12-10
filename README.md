@@ -189,6 +189,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, verification and pull requests
 
 [![Add labels](https://github.com/N-Zik-Group/N-Zik-Workspace/actions/workflows/add-labels.yaml/badge.svg)](https://github.com/N-Zik-Group/N-Zik-Workspace/actions/workflows/add-labels.yaml)
 
+### Shared roadmap automation
+
+Workspace hosts the reusable workflows and scripts for the [N-Zik roadmap](https://github.com/orgs/N-Zik-Group/projects/1). Each repository keeps its own event and scheduled workflows, which call Workspace on `main` with that repository's permissions and roadmap secret.
+
+When migrating a caller, publish the reusable workflows to Workspace first. Switch each caller and verify both workflows on GitHub before removing the previous shared implementation.
+
+Run `node --test .github/scripts/roadmap.test.mjs .github/scripts/roadmap-discovery.test.mjs` from the Workspace root to test event routing and reconciliation.
+
 # 👥 Contributors
 
 <!-- project-contributors:start -->
