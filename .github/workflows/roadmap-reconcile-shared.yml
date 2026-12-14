@@ -10,10 +10,7 @@ on:
       ROADMAP_TOKEN:
         required: true
 
-permissions:
-  actions: read
-  contents: read
-  issues: write
+# Inherit the caller permissions so repositories can grant PR assignment independently.
 
 concurrency:
   group: n-zik-roadmap-reconciliation

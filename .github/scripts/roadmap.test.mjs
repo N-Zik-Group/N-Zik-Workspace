@@ -1,8 +1,24 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { collect, GitHub, handleEvent, reconcile, repositories } from './roadmap.mjs';
 
 import { central, desktop, outside, project, closedAt, reopenedAt, silent, item, card, fixture, connection, response } from './roadmap-test-helpers.mjs';
+
+test('reconciliation inherits caller permissions and assigns Android PRs only outside dry runs', async () => {
+  const workflow = readFileSync(new URL('../workflows/roadmap-reconcile-shared.yml', import.meta.url), 'utf8');
+  assert.doesNotMatch(workflow, /^\s*permissions:/m);
+  assert.match(workflow, /ROADMAP_REPOSITORY_TOKEN: \$\{\{ github.token \}\}/);
+  assert.match(workflow, /if: '!inputs.dry_run'/);
+  const repo = 'N-Zik-Group/N-Zik';
+  const subject = { ...item(1043, { repo, kind: 'PullRequest' }), updatedAt: reopenedAt };
+  const { api, writes } = fixture([subject]);
+  api.pullRequestsPage = async (_, states) => connection(states.includes('OPEN') ? [subject] : []);
+  await reconcile(api, { repo, dryRun: true }, silent);
+  assert.deepEqual(writes, []);
+  await reconcile(api, { repo, dryRun: false }, silent);
+  assert.deepEqual(writes, [['assign', 1043], ['add', 1043], ['status', 'card-node-1043', 'Backlogs']]);
+});
 
 function event(subject, action, timestamp = action === 'closed' ? closedAt : reopenedAt) {
   const repo = subject.repository.nameWithOwner;
